@@ -44,5 +44,5 @@ jobs:
       - name: Repeat Firefox test
         run: |
           if grep -q '^def test_login_firefox(' practice11/test_cross_browser.py; then
-            xvfb-run -a python -m pytest practice11/test_cross_browser.py::test_login_firefox -v -s --durations=0
+            xvfb-run -a -s "-screen 0 2560x1440x24" python -m pytest practice11/test_cross_browser.py::test_login_firefox -v -s --durations=0
           fi
