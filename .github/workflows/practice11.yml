@@ -1,0 +1,48 @@
+name: Practice 11
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'practice11/**'
+      - '.github/workflows/practice11.yml'
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install packages
+        run: pip install selenium pytest
+
+      - name: Check browsers
+        run: |
+          google-chrome --version
+          firefox --version
+          microsoft-edge --version || true
+          geckodriver --version || true
+
+      - name: Virtual display
+        run: |
+          if ! command -v xvfb-run || ! command -v xauth; then
+            sudo apt-get update
+            sudo apt-get install -y xvfb xauth
+          fi
+
+      - name: Run tests
+        run: |
+          xvfb-run -a -s "-screen 0 2560x1440x24" python -m pytest practice11/test_cross_browser.py -v -s --durations=0
+
+      - name: Repeat Firefox test
+        run: |
+          if grep -q '^def test_login_firefox(' practice11/test_cross_browser.py; then
+            xvfb-run -a python -m pytest practice11/test_cross_browser.py::test_login_firefox -v -s --durations=0
+          fi
