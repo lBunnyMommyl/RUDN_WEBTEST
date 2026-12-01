@@ -27,7 +27,7 @@ def test_login_chrome():
 
     driver.quit()
 
-    def test_login_firefox():
+def test_login_firefox():
     driver = webdriver.Firefox()
     wait = WebDriverWait(driver, 10)
 
