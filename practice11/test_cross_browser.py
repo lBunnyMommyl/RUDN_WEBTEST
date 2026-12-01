@@ -38,6 +38,7 @@ def driver(request):
     driver.quit()
 
 
+
 def test_login_all_browsers(driver):
     wait = WebDriverWait(driver, 10)
 
@@ -52,7 +53,13 @@ def test_login_all_browsers(driver):
 
     wait.until(EC.url_contains("inventory"))
 
-    assert "inventory" in driver.current_url
-    
+    title = wait.until(
+        EC.visibility_of_element_located(
+            (By.CLASS_NAME, "title")
+        )
+    ).text
+
+    assert title == "Products", f"Заголовок не совпал в {driver.name}"
+
     print("Браузер:", driver.name)
-    print("Размер окна:", driver.get_window_size())
+    print("Заголовок страницы:", title)
