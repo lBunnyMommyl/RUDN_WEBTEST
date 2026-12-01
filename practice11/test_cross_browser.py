@@ -56,15 +56,3 @@ def test_login_all_browsers(driver):
     
     print("Браузер:", driver.name)
     print("Размер окна:", driver.get_window_size())
-
-    footer = driver.find_element(By.CLASS_NAME, "footer")
-
-    print("Элемент отображается:", footer.is_displayed())
-
-    visible = driver.execute_script(
-        "return arguments[0].getBoundingClientRect().top "
-        "< window.innerHeight",
-        footer
-    )
-
-    print("Нижняя часть страницы достигла области экрана:", visible)
