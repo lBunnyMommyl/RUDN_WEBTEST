@@ -15,3 +15,23 @@ def test_get_post_has_expected_fields():
     assert body["id"] == 1
     assert "title" in body
     assert "body" in body
+
+def test_create_post():
+    payload = {
+        "title": "Test Post",
+        "body": "Created by autotest",
+        "userId": 1
+    }
+
+    response = requests.post(
+        f"{BASE_URL}/posts",
+        json=payload,
+        timeout=10
+    )
+
+    assert response.status_code == 201
+
+    data = response.json()
+
+    assert data["title"] == "Test Post"
+    assert "id" in data
