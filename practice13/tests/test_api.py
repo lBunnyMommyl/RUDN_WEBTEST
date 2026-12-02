@@ -1,5 +1,6 @@
 import os
 import requests
+import pytest
 
 BASE_URL = os.getenv(
     "API_BASE_URL",
@@ -38,8 +39,6 @@ def test_create_post():
 
     assert data["title"] == "Test Post"
     assert "id" in data
-
-    import pytest
 
 @pytest.mark.parametrize("post_id, expected_status", [
     (1, 200),
