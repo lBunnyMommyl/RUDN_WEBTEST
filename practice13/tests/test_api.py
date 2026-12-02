@@ -38,3 +38,16 @@ def test_create_post():
 
     assert data["title"] == "Test Post"
     assert "id" in data
+
+@pytest.mark.parametrize("post_id, expected_status", [
+    (1, 200),
+    (50, 200),
+    (999, 404),
+])
+def test_get_post_status_codes(post_id, expected_status):
+    response = requests.get(
+        f"{BASE_URL}/posts/{post_id}",
+        timeout=10
+    )
+
+    assert response.status_code == expected_status
