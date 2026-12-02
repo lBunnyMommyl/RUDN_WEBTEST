@@ -1,7 +1,10 @@
+import os
 import requests
 
-BASE_URL = "https://jsonplaceholder.typicode.com"
-
+BASE_URL = os.getenv(
+    "API_BASE_URL",
+    "https://jsonplaceholder.typicode.com"
+)
 
 def test_get_post_returns_200():
     response = requests.get(f"{BASE_URL}/posts/1", timeout=10)
