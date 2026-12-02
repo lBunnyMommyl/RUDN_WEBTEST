@@ -39,6 +39,8 @@ def test_create_post():
     assert data["title"] == "Test Post"
     assert "id" in data
 
+    import pytest
+
 @pytest.mark.parametrize("post_id, expected_status", [
     (1, 200),
     (50, 200),
