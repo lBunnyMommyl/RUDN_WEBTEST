@@ -9,7 +9,7 @@ BASE_URL = os.getenv(
 
 def test_get_post_returns_200():
     response = requests.get(f"{BASE_URL}/posts/1", timeout=10)
-    assert response.status_code == 500
+    assert response.status_code == 200
 
 
 def test_get_post_has_expected_fields():
